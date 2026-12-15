@@ -886,8 +886,13 @@
     btn.textContent = '영상 상태 확인';
     btn.disabled = false;
     renderCards();
-    const unavail = results.filter(r => !r).length;
-    alert('확인 완료\n총 ' + data.length + '개 중 ' + unavail + '개 영상 없음');
+    const unavailList = data.filter((v, i) => !results[i]);
+    if (unavailList.length === 0) {
+      alert('확인 완료\n모든 영상(' + data.length + '개) 정상입니다.');
+    } else {
+      const detail = unavailList.map(v => '⚠️ [' + (v.cat || '?') + '] ' + v.title).join('\n');
+      alert('확인 완료 — 총 ' + data.length + '개 중 ' + unavailList.length + '개 없음\n\n' + detail);
+    }
   });
 
   /* ─── 영상 URL 교체 ─── */
