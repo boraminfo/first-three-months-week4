@@ -611,6 +611,8 @@
             <div class="date">${v.date || ''}
               <span style="float:right;display:flex;gap:8px;" class="admin-only">
                 ${replaceBtn}
+                <span style="cursor:pointer;color:#aaa;font-size:1rem;" onclick="moveUp(${idx})" title="위로">&#x25B2;</span>
+                <span style="cursor:pointer;color:#aaa;font-size:1rem;" onclick="moveDown(${idx})" title="아래로">&#x25BC;</span>
                 <span style="cursor:pointer;color:#00AEEF;" onclick="editVideo(${idx})" title="수정">&#x270E;</span>
                 <span style="cursor:pointer;color:#ccc;" onclick="removeVideo(${idx})" title="삭제">&#x1F5D1;</span>
               </span>
@@ -671,6 +673,25 @@
     if (!confirm('이 영상을 삭제할까요?')) return;
     const data = load();
     data.splice(idx, 1);
+    save(data);
+    renderTabs(data);
+    renderCards();
+  }
+
+  /* ─── 영상 순서 이동 ─── */
+  function moveUp(idx) {
+    if (!isAdmin || idx === 0) return;
+    const data = load();
+    [data[idx - 1], data[idx]] = [data[idx], data[idx - 1]];
+    save(data);
+    renderTabs(data);
+    renderCards();
+  }
+  function moveDown(idx) {
+    if (!isAdmin) return;
+    const data = load();
+    if (idx >= data.length - 1) return;
+    [data[idx], data[idx + 1]] = [data[idx + 1], data[idx]];
     save(data);
     renderTabs(data);
     renderCards();
