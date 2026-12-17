@@ -418,7 +418,7 @@
     #admin-toggle.on { background: #00AEEF; }
 
     .admin-only { display: none; }
-    body.admin-mode .admin-only { display: flex; }
+    body.admin-mode .admin-only { display: flex; gap: 8px; }
     body.admin-mode #add-section { display: block; }
     #add-section { display: none; }
 
@@ -741,7 +741,7 @@
             <h3>${v.title}</h3>
             ${v.desc ? `<p>${v.desc}</p>` : ''}
             <div class="date">${v.date || ''}
-              <span style="float:right;display:flex;gap:8px;" class="admin-only">
+              <span style="float:right;gap:8px;" class="admin-only">
                 ${replaceBtn}
                 <span style="cursor:pointer;color:#aaa;font-size:1rem;" onclick="moveUp(${idx})" title="위로">&#x25B2;</span>
                 <span style="cursor:pointer;color:#aaa;font-size:1rem;" onclick="moveDown(${idx})" title="아래로">&#x25BC;</span>
